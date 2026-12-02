@@ -7,7 +7,7 @@
 - 新增事实必须提供具体来源；未知信息明确写待核实，覆盖范围与核对日期对读者可见。不得宣称部分目录为全曲库。
 - 收藏用 localStorage，仅保存在当前浏览器；清空浏览器数据会丢失。不存敏感信息。
 - 站内装饰采用自己编写的 CSS 图形，不依赖远程字体。资料图片随网站保存在 `assets/`，外链仅用于试听和来源。三位组员的班别、学号、姓名保留占位符，待用户提供。
-- 初始目录为空；现按用户要求建立 Git 版本控制并准备推送 GitHub。源码及本地资源纳入版本控制，依赖、抓取缓存、编辑器配置、release 和 ZIP 由 .gitignore 排除。不自动部署网站或删除用户资料。
+- 已按用户要求建立 GitHub 私有仓库 `kumiko399/HTML-final-project`，主分支 `main`，远端 `origin` 为 `https://github.com/kumiko399/HTML-final-project.git`。中文项目标题为“HTML期末作业”（GitHub 仓库路径不支持中文）。源码及本地资源纳入版本控制，依赖、抓取缓存、编辑器配置、release 和 ZIP 由 .gitignore 排除。不自动部署网站或删除用户资料。
 - 修改后运行 `node tests/check.js`，再通过本地 file 页面检查四团链路、搜索、收藏刷新、返回、无效 ID 与窄屏。
 - 已加入 `tests/browser.cjs`，使用 Playwright 与本机 Chrome 测试 file 协议。该依赖只用于测试，网站无需安装依赖。浏览器测试命令为 `node tests/browser.cjs`。
 - 数据内容仍为阶段性目录：Poppin'Party 72 首、Roselia 58 首、μ's 114 首、Aqours 50 首；不能称为全曲目完成。大部分制作名单、人物事务所及履历、逐曲听评尚未完成。
