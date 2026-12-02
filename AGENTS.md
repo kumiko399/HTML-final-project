@@ -1,0 +1,22 @@
+# 项目记忆
+
+- 本项目是大二《网页前端开发》期末网站《从动画到舞台：跨次元音乐团体百科》，只交付本地网站，不部署、不加入后端和账号。
+- 原生 HTML、CSS、JavaScript；双击 `index.html` 使用。普通 script 加载本地数据，不用 fetch 或模块，保证 file 协议兼容。
+- `data/` 保存官方资料与来源，`js/` 分为首页与团体、歌曲与搜索、Live 与人物三块，公共功能在 `common.js`。CSS 在 `css/style.css`。
+- 数据稳定 ID 关联。Live 的 setlist 是歌曲演出记录的唯一来源；人物现场记录从 cast 反向查询。多日公演逐日建条目。不可把角色乐器直接当成声优实际演出工作。
+- 新增事实必须提供具体来源；未知信息明确写待核实，覆盖范围与核对日期对读者可见。不得宣称部分目录为全曲库。
+- 收藏用 localStorage，仅保存在当前浏览器；清空浏览器数据会丢失。不存敏感信息。
+- 站内装饰采用自己编写的 CSS 图形，不依赖远程字体。资料图片随网站保存在 `assets/`，外链仅用于试听和来源。三位组员的班别、学号、姓名保留占位符，待用户提供。
+- 初始目录为空；现按用户要求建立 Git 版本控制并准备推送 GitHub。源码及本地资源纳入版本控制，依赖、抓取缓存、编辑器配置、release 和 ZIP 由 .gitignore 排除。不自动部署网站或删除用户资料。
+- 修改后运行 `node tests/check.js`，再通过本地 file 页面检查四团链路、搜索、收藏刷新、返回、无效 ID 与窄屏。
+- 已加入 `tests/browser.cjs`，使用 Playwright 与本机 Chrome 测试 file 协议。该依赖只用于测试，网站无需安装依赖。浏览器测试命令为 `node tests/browser.cjs`。
+- 数据内容仍为阶段性目录：Poppin'Party 72 首、Roselia 58 首、μ's 114 首、Aqours 50 首；不能称为全曲目完成。大部分制作名单、人物事务所及履历、逐曲听评尚未完成。
+- 后续直接维护 `data/*.js`；`tests/build-data.cjs`、`enrich.cjs` 是早期导入脚本，重新运行会覆盖后续校正，不应当作日常构建命令。
+- `character.html?id=...` 复用 `js/characters.js`；`data/characters.js` 保存四团 28 位角色的介绍、官方立绘与 groupId/personId 关系。虚构角色与真实声优分别建页，通过团体和人物页互相链接。
+- `data/person-images.js` 和 `data/release-images.js` 按条目 ID 维护图片映射；图片记录 src、alt、caption、sourceUrl、originalUrl、credit。相同唱片可共用封面，现场影像封面和公演标识必须注明实际类型，不能冒充宣传海报。公开展示不代表获得自由转载许可，不得擅称图片免版权。
+- 新图片必须人工检查内容与条目是否对应，不能只检查下载成功；官方页面也可能首先出现 Logo、周边或推荐商品。不要重跑 `tests/*download*.cjs` 等一次性采集脚本覆盖已人工校正的数据。
+- 歌曲主图优先首次发行载体的封面，不能用后期精选集统一代替首发。B 面曲共用首发单曲封面，特典曲使用所属特典或原始发行商品图；合集首次收录的新曲仍可使用合集封面。`release-images.js` 中 selection、releaseTitle、releaseDate、verificationUrl、checkedOn 记录选择依据；未确认首发的现场曲必须明确标注。μ's/Aqours 的 firstRelease 保存核对结果，先行销售/动画播出时间与正式发行日分别理解。
+- 图片/角色变更运行 `node tests/images-check.cjs`，检查完整映射、浏览器解码、28 个角色页、跳转与窄屏；`node tests/all-pages.cjs` 检查其他 328 个详情页。
+- `release/` 和根目录中文 ZIP 是纯网站交付包；用 `node tests/package.cjs` 同步实际使用的 HTML、CSS、脚本、数据和图片，再压缩 release 内容。不得包含 node_modules、网页抓取缓存、测试截图及用户资料。
+- 页面采用朴素的课程作业风格：白底、普通标题、细边框、简单两栏；不再加入大面积装饰、渐变、动效和英文标语。CSS 分节排版并保留中文注释，便于初学者讲解。
+- 按用户要求，正文不重复展示图片来源、版权和待核实占位词；没有资料的字段直接省略，不能因此编造或更改演唱署名。具体来源及收录范围放入页底默认折叠的“参考资料”，原始图片署名、核对状态仍保存在 data 中。课程要求的三位组员版权占位信息保留。

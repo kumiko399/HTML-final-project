@@ -1,0 +1,27 @@
+# 安装依赖、编辑器设置和本机缓存
+node_modules/
+.npm-cache/
+.idea/
+.vscode/
+.env
+.env.*
+*.log
+*.tmp
+
+# 可重新生成的交付包
+/release/
+/*.zip
+
+# 资料目录只跟踪网站实际读取的脚本
+/data/*
+!/data/*.js
+
+# 仅保存日常检查与打包脚本，排除抓取页面和一次性脚本
+/tests/*
+!/tests/check.js
+!/tests/browser.cjs
+!/tests/all-pages.cjs
+!/tests/images-check.cjs
+!/tests/simple-layout.cjs
+!/tests/package.cjs
+!/tests/package-check.cjs
